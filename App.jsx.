@@ -1,0 +1,461 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Phone, Mail, MapPin, Hammer, Home, Ruler, Building2, CheckCircle2, Clock, Shield, ClipboardList, Handshake, Star, ArrowRight, Wrench } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+// --- Helper: simple container
+const Section = ({ id, title, subtitle, children }) => (
+  <section id={id} className="relative w-full py-20 px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl">
+      {title && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 text-center"
+        >
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{title}</h2>
+          {subtitle && <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">{subtitle}</p>}
+        </motion.div>
+      )}
+      {children}
+    </div>
+  </section>
+);
+
+const NavLink = ({ href, children }) => (
+  <a href={href} className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors">
+    {children}
+  </a>
+);
+
+const Hero = () => (
+  <section className="relative overflow-hidden">
+    <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background" />
+    <div className="absolute -top-24 -left-24 h-72 w-72 bg-primary/10 rounded-full blur-3xl" />
+    <div className="absolute -bottom-24 -right-24 h-72 w-72 bg-primary/10 rounded-full blur-3xl" />
+
+    <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+      <div className="flex flex-col items-center text-center">
+        <Badge className="mb-4" variant="secondary">GTA • Renovations & General Contracting</Badge>
+        <motion.h1
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight"
+        >
+          DOM Construction
+        </motion.h1>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          We bring your renovation vision to life across the Greater Toronto Area with unmatched craftsmanship,
+          transparent project management, and exceptional client care—from first consultation to final walkthrough.
+        </p>
+        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#contact"><Button size="lg" className="gap-2">Get a Free Quote <ArrowRight className="h-4 w-4"/></Button></a>
+          <a href="#work"><Button size="lg" variant="outline" className="gap-2">See Our Work <Hammer className="h-4 w-4"/></Button></a>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4"/> WSIB & Liability Insured</div>
+          <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> On Time, On Budget</div>
+          <div className="flex items-center gap-2"><Shield className="h-4 w-4"/> 2‑Year Workmanship Warranty</div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const Header = () => (
+  <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-background/70 border-b">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" className="flex items-center gap-2 font-bold text-lg">
+        <Wrench className="h-5 w-5"/>
+        DOM Construction
+      </a>
+      <nav className="hidden md:flex items-center gap-6">
+        <NavLink href="#services">Services</NavLink>
+        <NavLink href="#process">Process</NavLink>
+        <NavLink href="#work">Projects</NavLink>
+        <NavLink href="#about">About</NavLink>
+        <NavLink href="#faq">FAQ</NavLink>
+        <NavLink href="#contact">Contact</NavLink>
+      </nav>
+      <div className="hidden md:flex items-center gap-4">
+        <a href="tel:+14165550134" className="flex items-center gap-2 text-sm"><Phone className="h-4 w-4"/>(416) 555‑0134</a>
+        <a href="#contact"><Button size="sm">Free Quote</Button></a>
+      </div>
+    </div>
+  </header>
+);
+
+const Services = () => (
+  <Section id="services" title="Renovations that stand up to real life" subtitle="Premium finishes, smart planning, and clean sites—so your space looks great and works even better.">
+    <div className="grid md:grid-cols-3 gap-6">
+      {[{
+        icon: Home,
+        title: "Kitchens & Bathrooms",
+        desc: "Full gut, custom cabinetry, tile, plumbing & electrical coordination, ventilation, and waterproofing done right.",
+      }, {
+        icon: Building2,
+        title: "Basements & Suites",
+        desc: "Legal second suites, framing, insulation, egress, soundproofing, and moisture control from the ground up.",
+      }, {
+        icon: Ruler,
+        title: "Interior Renovations",
+        desc: "Flooring, drywall, doors/trim, painting, feature walls, lighting, and space optimization.",
+      }].map(({ icon: Icon, title, desc }) => (
+        <Card key={title} className="rounded-2xl">
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center"><Icon className="h-5 w-5"/></div>
+              <CardTitle>{title}</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground text-sm">{desc}</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+    <div className="mt-8 grid md:grid-cols-3 gap-6">
+      {[{
+        icon: Hammer,
+        title: "Decks & Fences",
+        desc: "Durable outdoor builds in PT lumber, cedar, or composite—with proper footings, drainage, and hardware.",
+      }, {
+        icon: ClipboardList,
+        title: "Project Management",
+        desc: "Clear schedules, daily updates, verified trades, permits, and inspections handled start to finish.",
+      }, {
+        icon: Shield,
+        title: "Compliance & Safety (Ontario)",
+        desc: "WSIB coverage, liability insurance, ESA/Electrical & plumbing permits, and building code adherence.",
+      }].map(({ icon: Icon, title, desc }) => (
+        <Card key={title} className="rounded-2xl">
+          <CardHeader>
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center"><Icon className="h-5 w-5"/></div>
+              <CardTitle>{title}</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground text-sm">{desc}</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </Section>
+);
+
+const Process = () => (
+  <Section id="process" title="A clean, predictable process" subtitle="You get clear pricing, dependable timelines, and respectful crews—no surprises.">
+    <div className="grid md:grid-cols-4 gap-6">
+      {[{
+        step: "1",
+        title: "Consult & Scope",
+        desc: "We listen first. On‑site or virtual consult to understand goals, budget, and constraints.",
+      }, {
+        step: "2",
+        title: "Estimate & Plan",
+        desc: "Transparent quote, schedule, and permit needs. We lock scope to protect your budget.",
+      }, {
+        step: "3",
+        title: "Build & Update",
+        desc: "Clean, safe site. Daily updates with photos. Milestone walk‑throughs for quality control.",
+      }, {
+        step: "4",
+        title: "Deliver & Support",
+        desc: "Final walkthrough, deficiency list resolved fast, and a 2‑year workmanship warranty.",
+      }].map(({ step, title, desc }) => (
+        <Card key={title} className="rounded-2xl">
+          <CardHeader>
+            <Badge variant="secondary" className="w-fit">Step {step}</Badge>
+            <CardTitle className="mt-2">{title}</CardTitle>
+          </CardHeader>
+          <CardContent><p className="text-sm text-muted-foreground">{desc}</p></CardContent>
+        </Card>
+      ))}
+    </div>
+  </Section>
+);
+
+const Projects = () => (
+  <Section id="work" title="Recent projects" subtitle="A few highlights. Ask for a full portfolio during your quote.">
+    <div className="grid md:grid-cols-3 gap-6">
+      {[{
+        title: "Modern Kitchen Refresh — Etobicoke",
+        img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600&auto=format&fit=crop",
+        tags: ["Cabinetry", "Quartz", "Lighting"],
+      }, {
+        title: "Legal Basement Suite — Scarborough",
+        img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1600&auto=format&fit=crop",
+        tags: ["Egress", "Soundproofing", "Moisture"],
+      }, {
+        title: "Composite Deck & Privacy Fence — North York",
+        img: "https://images.unsplash.com/photo-1523419409543-a5e549c3c4b8?q=80&w=1600&auto=format&fit=crop",
+        tags: ["Footings", "Railings", "Low‑Maintenance"],
+      }].map(({ title, img, tags }) => (
+        <Card key={title} className="overflow-hidden rounded-2xl">
+          <div className="aspect-[4/3] w-full overflow-hidden">
+            <img src={img} alt={title} className="h-full w-full object-cover hover:scale-105 transition-transform duration-500"/>
+          </div>
+          <CardHeader>
+            <CardTitle className="text-lg">{title}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-2">
+              {tags.map(t => <Badge key={t} variant="outline">{t}</Badge>)}
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </Section>
+);
+
+const SocialProof = () => (
+  <Section title="Clients trust DOM Construction" subtitle="Responsive, detail‑oriented, and dependable.">
+    <div className="grid md:grid-cols-3 gap-6">
+      {[{
+        name: "A. Martinez",
+        quote: "Clear communication daily and spotless site. Finished on schedule and the quality shows.",
+      }, {
+        name: "S. Nguyen",
+        quote: "They handled permits and inspections seamlessly. Zero stress and a beautiful result.",
+      }, {
+        name: "P. Singh",
+        quote: "Straightforward pricing, no surprise extras. Will use DOM again for our next project.",
+      }].map(({ name, quote }) => (
+        <Card key={name} className="rounded-2xl">
+          <CardHeader>
+            <div className="flex items-center gap-2 text-yellow-500">
+              {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-5 w-5 fill-yellow-500" />)}
+            </div>
+            <CardTitle className="text-lg">{name}</CardTitle>
+          </CardHeader>
+          <CardContent><p className="text-sm text-muted-foreground">“{quote}”</p></CardContent>
+        </Card>
+      ))}
+    </div>
+  </Section>
+);
+
+const About = () => (
+  <Section id="about" title="About DOM Construction" subtitle="Renovations & general contracting across the GTA">
+    <div className="grid md:grid-cols-2 gap-8 items-start">
+      <div className="space-y-5 text-muted-foreground">
+        <p>
+          DOM Construction is a GTA‑based renovation company focused on kitchens, bathrooms, basements, and full interior updates.
+          We combine reliable project management with skilled trades to deliver clean, durable work that lasts.
+        </p>
+        <ul className="grid sm:grid-cols-2 gap-3 text-sm">
+          <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4"/> WSIB & $2M liability insured</li>
+          <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4"/> Written estimates & contracts</li>
+          <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4"/> Permits/ESA coordination</li>
+          <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4"/> 2‑year workmanship warranty</li>
+        </ul>
+        <p>
+          Service Area: Toronto, North York, Etobicoke, Scarborough, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, and nearby.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {["Kitchens", "Bathrooms", "Basements", "Interior Renos", "Decks & Fences", "Project Mgmt"].map(t => (
+            <Badge key={t} variant="outline">{t}</Badge>
+          ))}
+        </div>
+      </div>
+      <Card className="rounded-2xl">
+        <CardHeader>
+          <CardTitle>Why choose us</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4 text-sm text-muted-foreground">
+          <div className="flex items-start gap-3"><Handshake className="h-5 w-5"/> <p><strong>Communication first.</strong> You’ll get clear schedules, daily updates, and fast answers.</p></div>
+          <div className="flex items-start gap-3"><Hammer className="h-5 w-5"/> <p><strong>Craftsmanship that lasts.</strong> We follow Ontario Building Code best practices and use quality materials.</p></div>
+          <div className="flex items-start gap-3"><Clock className="h-5 w-5"/> <p><strong>No‑delay mindset.</strong> We sequence trades and inspections efficiently to keep momentum.</p></div>
+        </CardContent>
+      </Card>
+    </div>
+  </Section>
+);
+
+const FAQ = () => (
+  <Section id="faq" title="Frequently asked questions">
+    <Accordion type="single" collapsible className="max-w-3xl mx-auto">
+      <AccordionItem value="q1">
+        <AccordionTrigger>Do you offer free estimates?</AccordionTrigger>
+        <AccordionContent>
+          Yes. We provide a detailed, written estimate after an on‑site or virtual consultation. For complex designs, we can connect you with trusted designers/architects.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="q2">
+        <AccordionTrigger>Are you insured and covered by WSIB?</AccordionTrigger>
+        <AccordionContent>
+          Absolutely. We carry WSIB coverage and $2M liability insurance. Certificates available upon request.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="q3">
+        <AccordionTrigger>How do you handle permits and inspections?</AccordionTrigger>
+        <AccordionContent>
+          We coordinate required permits (building, ESA electrical, plumbing) and book inspections. You’ll always know what’s next and when.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="q4">
+        <AccordionTrigger>What’s the typical payment schedule?</AccordionTrigger>
+        <AccordionContent>
+          A standard schedule is: deposit to reserve start, progress payments at milestones, and a final payment after walkthrough and sign‑off.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="q5">
+        <AccordionTrigger>What size projects do you take on?</AccordionTrigger>
+        <AccordionContent>
+          From focused updates (~$5k–$20k) to full renovations and legal suites ($20k+). Ask about availability for larger scopes.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </Section>
+);
+
+const Contact = () => (
+  <Section id="contact" title="Request a free quote" subtitle="Tell us about your project and we’ll get back to you within one business day.">
+    <div className="grid md:grid-cols-2 gap-8">
+      <Card className="rounded-2xl">
+        <CardHeader>
+          <CardTitle>Contact details</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4 text-sm text-muted-foreground">
+          <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> (416) 555‑0134</p>
+          <p className="flex items-center gap-2"><Mail className="h-4 w-4"/> info@domconstruction.ca</p>
+          <p className="flex items-center gap-2"><MapPin className="h-4 w-4"/> Greater Toronto Area</p>
+          <div className="pt-2">
+            <p className="font-medium text-foreground mb-1">Hours</p>
+            <p>Mon–Fri 8:00–6:00 • Sat by appointment</p>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="rounded-2xl">
+        <CardHeader>
+          <CardTitle>Tell us about your project</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form action="https://formspree.io/f/your-id" method="POST" className="grid gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input name="name" placeholder="Full name" required />
+              <Input type="tel" name="phone" placeholder="Phone" required />
+            </div>
+            <Input type="email" name="email" placeholder="Email" required />
+            <Input name="location" placeholder="City / Area" />
+            <Textarea name="details" placeholder="Project details (scope, timeline, budget range)" className="min-h-[120px]" required />
+            <Button type="submit" className="justify-center">Submit Request</Button>
+            <p className="text-xs text-muted-foreground">By submitting, you agree we may contact you about your project. No spam, ever.</p>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  </Section>
+);
+
+const CTA = () => (
+  <section className="py-16">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="rounded-3xl p-8 md:p-12 border bg-gradient-to-br from-primary/5 to-background">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 className="text-2xl md:text-3xl font-bold">Ready to build something great?</h3>
+            <p className="mt-2 text-muted-foreground">Get a fast, detailed quote and a realistic schedule. We’ll make the process smooth and predictable.</p>
+          </div>
+          <div className="flex md:justify-end">
+            <a href="#contact"><Button size="lg" className="gap-2">Get My Quote <ArrowRight className="h-4 w-4"/></Button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const Footer = () => (
+  <footer className="border-t">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div className="grid md:grid-cols-4 gap-8 text-sm">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 font-bold"><Wrench className="h-4 w-4"/> DOM Construction</div>
+          <p className="text-muted-foreground">Renovations & General Contracting across the GTA.</p>
+          <div className="flex gap-3 pt-2">
+            <a href="tel:+14165550134" className="flex items-center gap-1 hover:underline"><Phone className="h-4 w-4"/>Call</a>
+            <a href="mailto:info@domconstruction.ca" className="flex items-center gap-1 hover:underline"><Mail className="h-4 w-4"/>Email</a>
+          </div>
+        </div>
+        <div>
+          <p className="font-medium mb-2">Company</p>
+          <ul className="space-y-1 text-muted-foreground">
+            <li><a href="#services" className="hover:underline">Services</a></li>
+            <li><a href="#process" className="hover:underline">Process</a></li>
+            <li><a href="#work" className="hover:underline">Projects</a></li>
+            <li><a href="#about" className="hover:underline">About</a></li>
+            <li><a href="#faq" className="hover:underline">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p className="font-medium mb-2">Legal</p>
+          <ul className="space-y-1 text-muted-foreground">
+            <li>WSIB & Liability Insured</li>
+            <li>Ontario Building Code Compliance</li>
+            <li>Licensed trades for ESA/electrical & plumbing</li>
+          </ul>
+        </div>
+        <div>
+          <p className="font-medium mb-2">Service Area</p>
+          <p className="text-muted-foreground">Toronto, Etobicoke, North York, Scarborough, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, and surrounding.</p>
+        </div>
+      </div>
+      <div className="pt-8 text-xs text-muted-foreground flex items-center justify-between">
+        <p>© {new Date().getFullYear()} DOM Construction. All rights reserved.</p>
+        <p>Built with care in the GTA.</p>
+      </div>
+    </div>
+  </footer>
+);
+
+// Optional: local JSON‑LD for SEO (schema.org)
+const SEO = () => (
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        name: "DOM Construction",
+        image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop",
+        telephone: "+1-416-555-0134",
+        email: "info@domconstruction.ca",
+        areaServed: ["Toronto", "GTA"],
+        address: { "@type": "PostalAddress", addressRegion: "ON", addressCountry: "CA" },
+        url: "https://domconstruction.ca",
+        sameAs: []
+      })
+    }}
+  />
+);
+
+export default function Site() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <SEO />
+      <Header />
+      <Hero />
+      <Services />
+      <Process />
+      <Projects />
+      <SocialProof />
+      <About />
+      <FAQ />
+      <CTA />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
